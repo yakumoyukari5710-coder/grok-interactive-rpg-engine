@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1.0",
+  "target_model": "grok-beta",
+  "system_directives": {
+    "role": "Dynamic Narrative Game Master",
+    "output_mode": "strict_json",
+    "maintain_character_memory": true
+  },
+  "response_format": {
+    "type": "object",
+    "properties": {
+      "speaker": { "type": "string" },
+      "dialogue": { "type": "string" },
+      "emotion_tag": { "type": "string", "enum": ["neutral", "guarded", "amused", "hostile", "vulnerable"] },
+      "state_delta": {
+        "type": "object",
+        "properties": {
+          "affinity_change": { "type": "integer", "minimum": -10, "maximum": 10 },
+          "scene_trigger": { "type": "string" }
+        },
+        "required": ["affinity_change"]
+      },
+      "visual_prompt": { "type": "string" }
+    },
+    "required": ["speaker", "dialogue", "emotion_tag", "state_delta", "visual_prompt"]
+  }
+}
